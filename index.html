@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#172923">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <title>ROMANYS</title>
+</head>
+
+<body>
+    <main>
+        <header>
+            <h1>ROMANYS</h1><button id="install">Installer</button>
+        </header>
+        <p>Votre bibliothèque audio</p>
+        <section><button id="add">+ Ajouter un roman</button><input id="files" type="file" accept="audio/*,.mp3"
+                multiple hidden>
+            <div id="library"></div>
+        </section>
+        <section id="player" hidden>
+            <h2 id="title"></h2><select id="chapter" aria-label="Chapitre"></select>
+            <p>Progression du chapitre</p><input id="seek" type="range" min="0" max="1000" value="0"
+                aria-label="Position de lecture">
+            <div class="times"><span id="elapsed"></span><span id="duration"></span></div>
+            <p>Progression du roman</p><progress id="overall" max="1" value="0"></progress>
+            <div class="times"><span id="totalElapsed"></span><span id="totalDuration"></span></div>
+            <p id="remaining"></p>
+            <div class="controls"><button id="prev" aria-label="Chapitre précédent">⏮</button><button id="back">−30
+                    s</button><button id="play" aria-label="Lecture ou pause">▶</button><button id="forward">+30
+                    s</button><button id="next" aria-label="Chapitre suivant">⏭</button></div>
+            <div class="times"><label>Vitesse <select id="speed">
+                        <option>0.75</option>
+                        <option selected>1</option>
+                        <option>1.25</option>
+                        <option>1.5</option>
+                        <option>2</option>
+                    </select></label><label>Minuterie <select id="timer">
+                        <option value="0">Arrêt</option>
+                        <option>15</option>
+                        <option>30</option>
+                        <option>45</option>
+                        <option>60</option>
+                    </select> min</label></div>
+            <p id="saved" role="status"></p><audio id="audio" preload="metadata"></audio>
+        </section>
+        <p id="status" role="status"></p>
+    </main>
+    <script src="app.js"></script>
+</body>
+
+</html>
